@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Free Lightroom Presets — YUQI WORKS</title>
+<meta name="description" content="Two Lightroom presets I use on Vancouver car shoots — Deep Paint and Bright Listings. Free download, no cost."/>
+<meta name="robots" content="index,follow"/>
+<link rel="canonical" href="https://yuqi.works/presets/"/>
+<link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>
+:root{
+  --ink:#f5f3ee;--ink-dim:#b6b2a8;--ink-faint:#8a867c;--accent:#e8963c;
+  --bg:#0b0b0d;--bg2:#101116;--line:rgba(245,243,238,.14);
+  --font-d:"Archivo","Archivo Expanded",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(20px,5vw,40px) 96px}
+.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:clamp(40px,7vw,72px)}
+.brand{font-family:var(--font-d);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:13px;text-decoration:none}
+.back{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none}
+.back:hover{color:var(--accent)}
+.no{font-family:var(--font-d);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--font-d);font-weight:700;font-size:clamp(28px,4.2vw,44px);line-height:1.1;text-transform:uppercase;margin:14px 0 18px}
+p{font-size:15px;line-height:1.8;color:var(--ink-dim);margin:0 0 16px;max-width:62ch}
+p strong{color:var(--ink);font-weight:500}
+.card{border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,34px);background:var(--bg2);margin:clamp(28px,4vw,44px) 0}
+.card h2{font-family:var(--font-d);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;font-weight:600}
+form{display:flex;flex-wrap:wrap;gap:12px}
+input[type=email]{
+  flex:1 1 240px;min-width:0;background:#0c0d10;border:1px solid var(--line);border-radius:6px;
+  color:var(--ink);font-family:inherit;font-size:15px;padding:14px 15px;
+}
+input[type=email]:focus{outline:none;border-color:var(--accent)}
+button{
+  background:var(--accent);color:#0b0b0d;border:0;border-radius:6px;cursor:pointer;
+  padding:14px 28px;font-family:var(--font-d);font-weight:600;font-size:12px;
+  letter-spacing:.2em;text-transform:uppercase;
+}
+button:hover{background:#f0a64f}
+button[disabled]{opacity:.6;cursor:default}
+.status{flex:1 1 100%;font-size:13px;color:var(--ink-dim);margin:0;min-height:1em}
+.note{font-size:12px;color:var(--ink-faint);letter-spacing:.04em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 0}
+.pair div{border:1px solid var(--line);border-radius:8px;padding:18px}
+.pair b{display:block;font-family:var(--font-d);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.pair span{font-size:13px;color:var(--ink-dim);line-height:1.6}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<a class="brand" href="https://yuqi.works/">YUQI WORKS</a>
+<a class="back" href="https://yuqi.works/#work">← Back to the work</a>
+</div>
+
+<span class="no">Free download</span>
+<h1>Two Lightroom presets I actually use</h1>
+<p>These are the two looks that come out of my own car and property shoots — <strong>Deep Paint</strong> for dark, saturated bodywork, and <strong>Bright Listings</strong> for interiors that need to feel open. Leave an email and both files come to you, plus an occasional note when new work goes up. No cost, unsubscribe any time.</p>
+
+<div class="pair">
+<div><b>Deep Paint</b><span>Deeper blacks without crushing the grille, paint that keeps its colour under overcast Vancouver light.</span></div>
+<div><b>Bright Listings</b><span>Clean, neutral whites for interiors and exteriors — no colour cast, windows still readable.</span></div>
+</div>
+
+<div class="card">
+<h2>Get both files</h2>
+<form action="https://api.web3forms.com/submit" id="preset-form" method="POST">
+<input name="access_key" type="hidden" value="4407af5b-5b7f-4bc7-bbbe-d58585b79877"/>
+<input name="subject" type="hidden" value="Preset request — YUQI WORKS"/>
+<input name="from_name" type="hidden" value="YUQI WORKS Website"/>
+<input aria-hidden="true" autocomplete="off" name="botcheck" tabindex="-1" type="checkbox" style="display:none"/>
+<label for="pf-email" style="position:absolute;left:-9999px">Email</label>
+<input id="pf-email" name="email" placeholder="you@email.com" required type="email"/>
+<button type="submit">Send me the presets</button>
+<p class="status" id="pf-status" role="status"></p>
+</form>
+<p class="note">One email a month at most. Unsubscribe anytime.</p>
+</div>
+
+<p class="note">Looking to have your own car shot instead? <a href="https://yuqi.works/#quote-auto">Build a quote</a> — 15 edited photos from $275 CAD, delivered in 2–3 business days.</p>
+</div>
+<script>
+const form=document.getElementById('preset-form');
+const status=document.getElementById('pf-status');
+form.addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const button=form.querySelector('button');
+  button.disabled=true;
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+    const data=await res.json();
+    if(!data.success) throw new Error(data.message||'failed');
+    status.textContent='Check your inbox — the presets are on the way.';
+    form.reset();
+  }catch(err){
+    status.textContent='Sending failed. Email yuqiworks@gmail.com and I will send them directly.';
+  }finally{
+    button.disabled=false;
+  }
+});
+</script>
+</body>
+</html>

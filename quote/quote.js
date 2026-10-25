@@ -24,6 +24,7 @@
 
     const uid = String(cfg.mount).replace(/[^A-Za-z0-9_-]/g, "") || "q";
     const embed = !!cfg.embed;
+    const duo = !!cfg.duo;
     const isProperty = cfg.category === "property";
     let locale = cfg.locale === "zh" ? "zh" : "en";
     let zh = locale === "zh";
@@ -67,12 +68,107 @@
       return `mailto:yuqiworks@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText())}`;
     };
 
+    /* Standalone /quote/ pages: capture the request in an in-page form instead of opening a mail client. */
+    const WEB3FORMS_KEY = "4407af5b-5b7f-4bc7-bbbe-d58585b79877";
+
+    function inquiryPayload(extra) {
+      return Object.assign({
+        access_key: WEB3FORMS_KEY,
+        subject: isProperty ? t.inquiry.subjectProperty : t.inquiry.subjectAuto,
+        from_name: "YUQI WORKS Quote Page",
+        project_type: isProperty ? "Real Estate" : "Automotive",
+        botcheck: false,
+      }, extra);
+    }
+
+    function ensurePanel() {
+      let panel = document.getElementById("qw-inquiry-panel");
+      if (panel) return panel;
+      const L = zh
+        ? { t: "把这份报价发给我", s: "补上联系方式就行，细节我会回复确认。", n: "姓名", e: "邮箱", p: "电话 / WhatsApp", d: "大概日期", l: "拍摄地点", m: "报价详情", send: "发送询价", alt: "或直接发邮件", close: "关闭", ok: "已收到，我会在一个工作日内回复。", err: "发送失败，请重发一次，或直接发邮件给我。", req: "请填写姓名和邮箱。" }
+        : { t: "Send me this quote", s: "Add your details — I'll confirm specs and timing by reply.", n: "Name", e: "Email", p: "Phone / WhatsApp", d: "Preferred date", l: "Shoot location", m: "Quote details", send: "Send inquiry", alt: "Or email me directly", close: "Close", ok: "Received — I'll reply within one business day.", err: "Couldn't send. Try again, or email me directly.", req: "Name and email are required." };
+      panel = document.createElement("div");
+      panel.id = "qw-inquiry-panel";
+      panel.className = "qw-panel";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-labelledby", "qw-panel-title");
+      panel.innerHTML = `
+        <div class="qw-panel-box">
+          <button type="button" class="qw-panel-x" aria-label="${esc(L.close)}">&times;</button>
+          <h2 id="qw-panel-title">${esc(L.t)}</h2>
+          <p class="qw-panel-sub">${esc(L.s)}</p>
+          <form class="qw-panel-form" novalidate>
+            <div class="qw-panel-row">
+              <label>${esc(L.n)}<input name="name" type="text" autocomplete="name" required /></label>
+              <label>${esc(L.e)}<input name="email" type="email" autocomplete="email" required /></label>
+            </div>
+            <div class="qw-panel-row">
+              <label>${esc(L.p)}<input name="phone" type="tel" autocomplete="tel" /></label>
+              <label>${esc(L.d)}<input name="date" type="date" /></label>
+            </div>
+            <label>${esc(L.l)}<input name="location" type="text" /></label>
+            <label>${esc(L.m)}<textarea name="message" rows="9"></textarea></label>
+            <p class="qw-panel-err" hidden></p>
+            <button type="submit" class="qw-panel-send">${esc(L.send)}</button>
+            <a class="qw-panel-alt" href="#">${esc(L.alt)}</a>
+          </form>
+        </div>`;
+      document.body.appendChild(panel);
+
+      const close = () => { panel.classList.remove("is-open"); document.documentElement.classList.remove("qw-panel-lock"); };
+      panel.querySelector(".qw-panel-x").addEventListener("click", close);
+      panel.addEventListener("click", (event) => { if (event.target === panel) close(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") close(); });
+
+      const form = panel.querySelector("form");
+      const err = panel.querySelector(".qw-panel-err");
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!data.name || !data.email) { err.textContent = L.req; err.hidden = false; return; }
+        err.hidden = true;
+        const button = form.querySelector(".qw-panel-send");
+        button.disabled = true;
+        button.textContent = "...";
+        try {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(inquiryPayload(data)),
+          });
+          const result = await response.json();
+          if (!result.success) throw new Error(result.message || "failed");
+          form.innerHTML = `<p class="qw-panel-ok">${esc(L.ok)}</p>`;
+        } catch {
+          err.textContent = L.err;
+          err.hidden = false;
+          button.disabled = false;
+          button.textContent = L.send;
+        }
+      });
+      return panel;
+    }
+
+    function openPanel() {
+      const panel = ensurePanel();
+      panel.querySelector('textarea[name="message"]').value = inquiryText();
+      panel.querySelector(".qw-panel-alt").setAttribute("href", mailto());
+      panel.classList.add("is-open");
+      document.documentElement.classList.add("qw-panel-lock");
+      window.setTimeout(() => {
+        const name = panel.querySelector('input[name="name"]');
+        if (name) name.focus({ preventScroll: true });
+      }, 120);
+    }
+
     function shootCards() {
       return t.shoots.map((option, index) => `
       <label class="${cls("shoot-card", input.shootType === option.value && "selected")}" data-shoot="${option.value}" role="radio" aria-checked="${input.shootType === option.value}">
         <span class="shoot-top"><span>${esc(option.tag)}</span><span class="radio-indicator" aria-hidden="true"></span></span>
         <strong>${esc(option.title)}</strong>
         <span class="shoot-desc">${esc(option.description)}</span>
+        ${(option.facts || []).length ? `<ul class="shoot-facts">${option.facts.map((fact) => `<li>${esc(fact)}</li>`).join("")}</ul>` : ""}
         <span class="starting">${esc(t.from.replace("{price}", option.starting))}</span>
       </label>`).join("");
     }
@@ -123,7 +219,7 @@
     function calculatorMarkup() {
       const q = quote();
       return `
-        <div class="workspace">
+        <div class="workspace${duo ? " duo-workspace" : ""}">
           <section class="configurator" aria-label="${esc(t.aria.configurator)}">
             <div class="section-heading"><span>${esc(isProperty ? t.sections.briefProperty[0] : t.sections.brief[0])}</span><h2>${esc(isProperty ? t.sections.briefProperty[1] : t.sections.brief[1])}</h2></div>
             ${isProperty
@@ -179,7 +275,7 @@
             <div class="contact-line">${esc(t.contact.prompt)} <a href="mailto:yuqiworks@gmail.com">${esc(t.contact.cta)} ${ICONS.up}</a></div>
           </aside>
         </div>
-        ${embed ? "" : `
+        ${(embed || duo) ? "" : `
         <div class="mobile-summary">
           <div><span>${esc(q.packageName)} · ${q.deliveredPhotos} ${esc(t.mobile.photosSuffix)}</span><strong>${money(q.total)} CAD</strong><small>${esc(t.mobile.beforeTax)}</small></div>
           <a href="#${domId("estimate")}">${esc(t.mobile.viewQuote)}</a>
@@ -218,11 +314,20 @@
       </div>`;
     }
 
+    /* One half of the dual page: discipline header above its own calculator. */
+    function duoColumnMarkup() {
+      return `
+        <div class="duo-col-inner">
+          ${calculatorMarkup()}
+        </div>`;
+    }
+
     function render() {
+      const tag = duo ? "section" : "main";
       mount.innerHTML = `
-      <main lang="${zh ? "zh-CN" : "en"}" class="${cls("qw-calc", embed && "qw-embed", isProperty ? "theme-property" : "theme-automotive", zh && "locale-zh")}">
-        ${embed ? calculatorMarkup() : shellMarkup()}
-      </main>`;
+      <${tag} lang="${zh ? "zh-CN" : "en"}" class="${cls("qw-calc", embed && "qw-embed", duo && "qw-duo-col", (isProperty && !duo) ? "theme-property" : "theme-automotive", zh && "locale-zh")}">
+        ${duo ? duoColumnMarkup() : embed ? calculatorMarkup() : shellMarkup()}
+      </${tag}>`;
     }
 
     function selectShootType(value) {
@@ -261,9 +366,10 @@
 
     mount.addEventListener("click", async (event) => {
       const mail = event.target.closest(".email-button");
-      if (mail && embed) {
+      if (mail) {
         event.preventDefault();
-        if (!sendToForm()) window.location.href = mailto();
+        if (embed) { if (!sendToForm()) window.location.href = mailto(); }
+        else openPanel();
         return;
       }
       const shoot = event.target.closest("[data-shoot]");
@@ -305,19 +411,114 @@
     };
   }
 
+  /* Dual-discipline page (/quote/): one shared shell, automotive left, real estate right. */
+  function duoShellMarkup(locale) {
+    const zh = locale === "zh";
+    const t = C.getCopy(locale);
+    const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+    return `
+      <header class="site-header">
+        <a class="brand" href="https://yuqi.works/" aria-label="YUQI WORKS portfolio">YUQI<span>·</span>WORKS</a>
+        <div class="header-right">
+          <a class="lang-switch" href="${href(zh ? "/" : "/zh/")}" hreflang="${zh ? "en" : "zh-CN"}">${esc(t.header.langSwitch)}</a>
+          <span class="header-divider"></span>
+          <span class="header-location">${esc(t.header.location)}</span>
+          <span class="header-divider"></span>
+          <a href="https://yuqi.works/">${esc(t.header.portfolio)} ${arrow}</a>
+        </div>
+      </header>
+      <div class="page-shell">
+        <nav class="duo-tabs" role="tablist" aria-label="${esc(t.aria.serviceNav)}">
+          <button type="button" class="duo-tab is-active" data-duo-tab="auto" role="tab" aria-selected="true" aria-controls="qw-quote-auto">${esc(t.nav.automotive)}</button>
+          <button type="button" class="duo-tab" data-duo-tab="re" role="tab" aria-selected="false" aria-controls="qw-quote-re">${esc(t.nav.property)}</button>
+        </nav>
+        <div class="intro duo-intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> ${esc(t.intro.eyebrow)}</div>
+          <h1 data-duo-intro="auto">${esc(t.intro.h1Auto[0])}<br><em>${esc(t.intro.h1Auto[1])}</em></h1>
+          <h1 data-duo-intro="re" hidden>${esc(t.intro.h1Property[0])}<br><em>${esc(t.intro.h1Property[1])}</em></h1>
+          <p data-duo-copy="auto">${esc(t.intro.auto)}</p>
+          <p data-duo-copy="re" hidden>${esc(t.intro.property)}</p>
+        </div>
+        <div class="duo-stack" data-duo-active="auto">
+          <div class="duo-col is-active" id="qw-quote-auto" data-duo-panel="auto" role="tabpanel"></div>
+          <div class="duo-col" id="qw-quote-re" data-duo-panel="re" role="tabpanel" hidden></div>
+        </div>
+        <footer>
+          <span>${esc(t.footer.copyright)}</span>
+          <span>${esc(t.footer.disciplines)}</span>
+          <a href="https://www.instagram.com/yuqiwang_w/" target="_blank" rel="noopener noreferrer">${esc(t.footer.instagram)} ${arrow}</a>
+        </footer>
+      </div>`;
+  }
+
+  /* One calculator on screen at a time: the switch swaps panels, both stay mounted
+     so whatever was half-filled in is still there when you flip back. */
+  function wireDuoTabs(host) {
+    const panels = Array.prototype.slice.call(host.querySelectorAll("[data-duo-panel]"));
+    const tabs = Array.prototype.slice.call(host.querySelectorAll("[data-duo-tab]"));
+    function activate(want) {
+      tabs.forEach((b) => {
+        const on = b.getAttribute("data-duo-tab") === want;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      const stack = host.querySelector(".duo-stack");
+      if (stack) stack.setAttribute("data-duo-active", want);
+      panels.forEach((p) => {
+        const on = p.getAttribute("data-duo-panel") === want;
+        p.classList.toggle("is-active", on);
+        if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+      });
+      Array.prototype.slice.call(host.querySelectorAll("[data-duo-intro],[data-duo-copy]")).forEach((el) => {
+        const on = el.getAttribute("data-duo-intro") === want || el.getAttribute("data-duo-copy") === want;
+        if (on) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
+      });
+    }
+    function fromHash() {
+      return /re|property|real-?estate/i.test(location.hash) ? "re" : "auto";
+    }
+    tabs.forEach((b) => {
+      b.addEventListener("click", () => {
+        const want = b.getAttribute("data-duo-tab");
+        activate(want);
+        if (history.replaceState) history.replaceState(null, "", "#" + want);
+      });
+    });
+    window.addEventListener("hashchange", () => activate(fromHash()));
+    activate(fromHash());
+  }
+
   const instances = [];
 
   function boot() {
     C = window.QuoteCore;
     if (!C) return;
-    const configs = Array.isArray(window.QUOTE_INSTANCES) && window.QUOTE_INSTANCES.length
-      ? window.QUOTE_INSTANCES
-      : [{
-          mount: window.QUOTE_MOUNT || "app",
-          category: (window.QUOTE_PAGE || {}).category || "automotive",
-          locale: (window.QUOTE_PAGE || {}).locale || "en",
-          embed: !!window.QUOTE_EMBED,
-        }];
+    const page = window.QUOTE_PAGE || {};
+    const pageLocale = page.locale || "en";
+    const dual = page.category === "both";
+    let configs;
+    if (Array.isArray(window.QUOTE_INSTANCES) && window.QUOTE_INSTANCES.length) {
+      configs = window.QUOTE_INSTANCES;
+    } else if (dual) {
+      /* both disciplines on one page: shared shell, then automotive left / real estate right */
+      const host = document.getElementById(window.QUOTE_MOUNT || "app");
+      if (host) {
+        host.innerHTML = duoShellMarkup(pageLocale);
+        wireDuoTabs(host);
+      }
+      configs = [
+        { mount: "qw-quote-auto", category: "automotive", locale: pageLocale, duo: true },
+        { mount: "qw-quote-re", category: "property", locale: pageLocale, duo: true },
+      ];
+    } else {
+      configs = [{
+        mount: window.QUOTE_MOUNT || "app",
+        category: page.category || "automotive",
+        locale: pageLocale,
+        embed: !!window.QUOTE_EMBED,
+      }];
+    }
     instances.length = 0;
     configs.forEach((cfg) => {
       const instance = createInstance(cfg);

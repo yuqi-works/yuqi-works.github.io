@@ -127,9 +127,12 @@
       extras: ["04 · FINISHING TOUCHES", "Make it yours."]
     },
     shoots: [
-      { value: "listing", tag: "LISTING", title: "Sale / listing", description: "15 clear photos \xB7 60 minutes \xB7 2\u20133 days.", starting: "$275" },
-      { value: "personal", tag: "PERSONAL", title: "Owner / collector", description: "15 finished portraits \xB7 90 minutes.", starting: "$425" },
-      { value: "commercial", tag: "COMMERCIAL", title: "Brand / business", description: "15 images \xB7 own-channel use included.", starting: "$650" }
+      { value: "listing", tag: "LISTING", title: "Sale / listing", description: "Everything a buyer needs to see before they call.", starting: "$275",
+        facts: ["Up to 60 min \xB7 one location", "Exterior, interior & detail coverage", "15 colour-corrected photos", "2\u20133 business days", "Vehicle listing + personal social use"] },
+      { value: "personal", tag: "PERSONAL", title: "Owner / collector", description: "A proper portrait set of one car you care about.", starting: "$425",
+        facts: ["Up to 90 min \xB7 one location", "Chosen angles, multiple setups", "15 individually finished photos", "5 business days", "Personal and social sharing"] },
+      { value: "commercial", tag: "COMMERCIAL", title: "Brand / business", description: "Campaign-grade images your business can publish.", starting: "$650",
+        facts: ["Up to 3 hours \xB7 one location", "Planned shot list, styled setups", "15 edited + 5 hero retouches", "5\u20137 business days", "Your website, organic social & business materials"] }
     ],
     from: "FROM {price} CAD",
     sizes: [
@@ -237,9 +240,12 @@
       extras: ["04 · \u9644\u52A0\u9879", "\u8865\u5145\u7EC6\u8282\u3002"]
     },
     shoots: [
-      { value: "listing", tag: "\u6302\u724C", title: "\u51FA\u552E / \u6302\u724C", description: "15 \u5F20\u6E05\u6670\u7167\u7247 \xB7 60 \u5206\u949F \xB7 2\u20133 \u5929\u4EA4\u4ED8", starting: "$275" },
-      { value: "personal", tag: "\u8F66\u4E3B", title: "\u8F66\u4E3B / \u6536\u85CF\u5BB6", description: "15 \u5F20\u7CBE\u4FEE\u8096\u50CF \xB7 90 \u5206\u949F", starting: "$425" },
-      { value: "commercial", tag: "\u5546\u4E1A", title: "\u54C1\u724C / \u5546\u4E1A", description: "15 \u5F20 \xB7 \u542B\u81EA\u6709\u6E20\u9053\u4F7F\u7528\u6743", starting: "$650" }
+      { value: "listing", tag: "\u6302\u724C", title: "\u51FA\u552E / \u6302\u724C", description: "\u4E70\u5BB6\u4E0B\u624B\u524D\u9700\u8981\u770B\u5230\u7684\u5168\u90E8\u7EC6\u8282\u3002", starting: "$275",
+        facts: ["\u5355\u5730\u70B9 60 \u5206\u949F\u5185", "\u5916\u89C2\u3001\u5185\u9970\u4E0E\u7EC6\u8282\u5168\u8986\u76D6", "15 \u5F20\u6821\u8272\u6210\u7247", "2\u20133 \u4E2A\u5DE5\u4F5C\u65E5", "\u8F66\u8F86\u6302\u724C + \u4E2A\u4EBA\u793E\u4EA4\u53D1\u5E03"] },
+      { value: "personal", tag: "\u8F66\u4E3B", title: "\u8F66\u4E3B / \u6536\u85CF\u5BB6", description: "\u7ED9\u4E00\u53F0\u4F60\u5728\u4E4E\u7684\u8F66\u62CD\u4E00\u7EC4\u771F\u6B63\u7684\u8096\u50CF\u3002", starting: "$425",
+        facts: ["\u5355\u5730\u70B9 90 \u5206\u949F\u5185", "\u6311\u89D2\u5EA6\u3001\u591A\u7EC4\u673A\u4F4D", "15 \u5F20\u9010\u5F20\u7CBE\u4FEE", "5 \u4E2A\u5DE5\u4F5C\u65E5", "\u4E2A\u4EBA\u4E0E\u793E\u4EA4\u5206\u4EAB"] },
+      { value: "commercial", tag: "\u5546\u4E1A", title: "\u54C1\u724C / \u5546\u4E1A", description: "\u4F60\u7684\u5546\u4E1A\u6E20\u9053\u53EF\u4EE5\u76F4\u63A5\u53D1\u5E03\u7684\u6210\u7247\u3002", starting: "$650",
+        facts: ["\u5355\u5730\u70B9 3 \u5C0F\u65F6\u5185", "\u6309\u62CD\u6444\u6E05\u5355\u6267\u884C\u3001\u6709\u914D\u7F6E\u573A\u666F", "15 \u5F20\u6210\u7247 + 5 \u5F20\u4E3B\u89C6\u89C9\u7CBE\u4FEE", "5\u20137 \u4E2A\u5DE5\u4F5C\u65E5", "\u81EA\u6709\u5B98\u7F51\u3001\u81EA\u8425\u793E\u4EA4\u4E0E\u5546\u52A1\u6750\u6599"] }
     ],
     from: "{price} CAD \u8D77",
     sizes: [

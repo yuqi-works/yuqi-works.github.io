@@ -22,8 +22,8 @@
   --bg:      #0b0b0d;
   --bg-2:    #101013;
   --ink:     #f5f3ee;
-  --ink-dim: #8f8c84;
-  --ink-faint:#5c5a54;
+  --ink-dim: #b6b2a8;
+  --ink-faint:#8a867c;
   --line:    rgba(245,243,238,.10);
   --accent:  #e8963c;
   /* light (real estate) palette — applied via scroll lerp */
@@ -31,7 +31,7 @@
   --bg-2-l:    #ece8de;
   --ink-l:     #1c1a16;
   --ink-dim-l: #6b6558;
-  --ink-faint-l:#9a9282;
+  --ink-faint-l:#6f6a5e;
   --line-l:    rgba(28,26,22,.14);
   --accent-l:  #c8863a;
   --radius:  1px;
@@ -124,21 +124,28 @@ img{display:block;max-width:100%}
 }
 .hero h1{
   font-family:var(--font-d);font-weight:700;
-  font-size:clamp(40px, 7vw, 96px);
-  line-height:1.02;letter-spacing:.01em;text-transform:uppercase;
-  max-width:15ch;margin-bottom:32px;
+  font-size:clamp(34px, 5vw, 68px);
+  line-height:1.04;letter-spacing:.01em;text-transform:uppercase;
+  max-width:18ch;margin-bottom:24px;
 }
 .hero h1 span{
-  color:transparent;
-  -webkit-text-stroke:1px rgba(245,243,238,.55);
-  font-weight:500;
+  color:var(--accent);
+  -webkit-text-stroke:0;
+  font-weight:600;
 }
 .hero-sub{
-  color:var(--ink-dim);font-weight:300;
-  font-size:clamp(14px,1.35vw,16px);line-height:2;
-  max-width:56ch;margin-bottom:44px;
+  color:#ded9cf;font-weight:300;
+  font-size:clamp(14.5px,1.4vw,17px);line-height:1.75;
+  max-width:56ch;margin-bottom:26px;
 }
 .hero-sub strong{color:var(--ink);font-weight:400}
+.hero-incl{
+  color:#ded9cf;font-weight:300;font-size:clamp(12.5px,1.05vw,13.5px);line-height:1.8;
+  max-width:58ch;margin-bottom:34px;padding:12px 16px;
+  border-left:2px solid var(--accent);background:rgba(8,9,11,.62);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.hero-incl strong{color:var(--ink);font-weight:500}
 .cta-row{display:flex;gap:16px;flex-wrap:wrap}
 .btn{
   display:inline-block;padding:16px 38px;
@@ -473,14 +480,14 @@ footer{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transform:scale(1.05);
   transition:opacity 1.5s ease, transform 9s linear;
-  filter:saturate(.9) contrast(1.04) brightness(.7);
+  filter:saturate(.96) contrast(1.02) brightness(.95);
 }
 .hero-slide.on{opacity:1;transform:scale(1)}
 .hero-scrim{
   position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    linear-gradient(180deg, rgba(8,9,11,.78) 0%, rgba(8,9,11,.42) 34%, rgba(8,9,11,.9) 100%),
-    linear-gradient(90deg, rgba(8,9,11,.84) 0%, rgba(8,9,11,.3) 58%, rgba(8,9,11,.1) 100%);
+    linear-gradient(180deg, rgba(8,9,11,.5) 0%, rgba(8,9,11,.06) 26%, rgba(8,9,11,.14) 52%, rgba(8,9,11,.72) 82%, rgba(8,9,11,.93) 100%),
+    linear-gradient(90deg, rgba(8,9,11,.72) 0%, rgba(8,9,11,.22) 44%, rgba(8,9,11,0) 72%);
 }
 .hero-watermark{opacity:.5}
 @media (prefers-reduced-motion: reduce){
@@ -608,9 +615,10 @@ footer{
   .hero{min-height:88vh;padding:0 20px 60px}
   .hero-watermark{display:none}
   .hero h1{font-size:clamp(34px,10.5vw,48px);max-width:none}
-  .hero-slide{filter:saturate(.9) contrast(1.04) brightness(.58)}
+  .hero-slide{filter:saturate(.96) contrast(1.02) brightness(.85)}
   .cta-row{flex-direction:column;align-items:stretch;gap:10px}
   .cta-row .btn{width:100%;text-align:center}
+  .cta-row .btn-ghost{background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
   .trust-strip li{white-space:normal}
   /* the sticky estimate bar sits at the bottom of the viewport while the configurator
      is on screen — lift the floating buttons so they do not cover its CTA */
@@ -662,7 +670,7 @@ footer{
    of a 900px-tall laptop window; mobile keeps its own size from the 620px rules.
    5.56vw == 80px at a 1440px window. Measured: strip bottom 961px -> ~890px (< 900). */
 @media (min-width: 621px){
-  .hero h1{font-size:clamp(38px,5.56vw,80px);margin-bottom:26px}
+  .hero h1{font-size:clamp(32px,4.2vw,58px);margin-bottom:22px}
 }
 .trust-strip{margin-top:clamp(22px,3.4vh,42px);padding-top:18px}
 /* the nav CTA sits at the end of the row and no longer shouts over the hero button */
@@ -784,7 +792,8 @@ footer{
 <div class="hero-inner">
 <p class="kicker" data-i18n="heroKicker">Automotive Photography · Vancouver BC</p>
 <h1 data-i18n="heroTitle">Make your car<br/><span>impossible to ignore.</span></h1>
-<p class="hero-sub" data-i18n="heroSub">Professional automotive photography for <strong>private sellers, enthusiasts, collectors and automotive businesses</strong> across Metro Vancouver. Packages from <strong>$275 CAD</strong>, with most shoots delivered in <strong>2–3 business days</strong>.</p>
+<p class="hero-sub" data-i18n="heroSub">Professional automotive photography for <strong>private sellers, enthusiasts, collectors and automotive businesses</strong> across Metro Vancouver.</p>
+<p class="hero-incl" data-i18n="heroIncl">Starter shoot <strong>$275 CAD</strong> — 15 colour-corrected photos · up to 60 minutes, one location · exterior, interior &amp; detail coverage · delivered in <strong>2–3 business days</strong>, cleared for your vehicle listing.</p>
 <div class="cta-row">
 <a class="btn btn-solid" data-i18n="ctaQuote" href="#quote-auto">Get an Instant Estimate</a>
 <a class="btn btn-ghost" data-i18n="ctaWork" href="#work">See the Work</a>
@@ -1162,25 +1171,6 @@ footer{
 </details>
 </div>
 </section>
-<!-- ============ LEAD MAGNET ============ -->
-<section class="lead" id="presets">
-<div>
-<span class="no" data-i18n="leadNo">Free download</span>
-<h2 data-i18n="leadTitle">Two of my Lightroom presets</h2>
-<p data-i18n="leadDesc">The exact looks I use on Vancouver car shoots — <strong>Deep Paint</strong> and <strong>Bright Listings</strong>. Leave your email and I'll send both files, plus one note a month with new work and open dates. No spam, unsubscribe anytime.</p>
-</div>
-<form action="https://api.web3forms.com/submit" class="lead-form" id="preset-form" method="POST">
-<input name="access_key" type="hidden" value="4407af5b-5b7f-4bc7-bbbe-d58585b79877"/>
-<input name="subject" type="hidden" value="Preset request — YUQI WORKS"/>
-<input name="from_name" type="hidden" value="YUQI WORKS Website"/>
-<input aria-hidden="true" autocomplete="off" class="hp" name="botcheck" tabindex="-1" type="checkbox"/>
-<label class="sr-only" data-i18n="leadEmailLabel" for="pf-email">Email</label>
-<input id="pf-email" name="email" placeholder="you@email.com" required="" type="email"/>
-<button class="btn btn-solid" data-i18n="leadBtn" type="submit">Send me the presets</button>
-<p class="qf-status" id="pf-status" role="status"></p>
-<p class="lead-note" data-i18n="leadNote">One email a month at most. Unsubscribe anytime.</p>
-</form>
-</section>
 <!-- ============ PRE-CONTACT CTA ============ -->
 <section class="close-cta">
 <span class="no" data-i18n="closeNo">Ready when you are</span>
@@ -1250,7 +1240,7 @@ footer{
 </div>
 </section>
 <footer>
-<span>© 2026 YUQI WORKS · Vancouver BC · <a href="mailto:yuqiworks@gmail.com">yuqiworks@gmail.com</a> · <a href="tel:+16047714506">604 771 4506</a> · <a href="https://www.instagram.com/yuqiwang_w/" rel="noopener" target="_blank">Instagram</a></span>
+<span>© 2026 YUQI WORKS · Vancouver BC · <a href="/presets/">Free Lightroom presets</a> · <a href="mailto:yuqiworks@gmail.com">yuqiworks@gmail.com</a> · <a href="tel:+16047714506">604 771 4506</a> · <a href="https://www.instagram.com/yuqiwang_w/" rel="noopener" target="_blank">Instagram</a></span>
 <span data-i18n="footNote">Shot on location across the Pacific Northwest</span>
 </footer>
 <!-- ============ LIGHTBOX ============ -->
@@ -1343,7 +1333,8 @@ const I18N = {
     cred3k:"Credential", cred3v:"Advanced Certified Pilot", cred4k:"Gig Highlight", cred4v:"Diamond Rally Crew",
     cred5k:"Gear", cred5v:"Sony A7R III · Z-CAM E2-F6", cred6k:"Base", cred6v:"Vancouver, BC",
     contactTitle:"Ready to shoot?<br><em>Tell me what you need.</em>",
-    heroSub:"Professional automotive photography for <strong>private sellers, enthusiasts, collectors and dealerships</strong> across Metro Vancouver. Packages from <strong>$275 CAD</strong>, with most shoots delivered in <strong>2–3 business days</strong>.",
+    heroSub:"Professional automotive photography for <strong>private sellers, enthusiasts, collectors and dealerships</strong> across Metro Vancouver.",
+    heroIncl:"Starter shoot <strong>$275 CAD</strong> — 15 colour-corrected photos · up to 60 minutes, one location · exterior, interior &amp; detail coverage · delivered in <strong>2–3 business days</strong>, cleared for your vehicle listing.",
     ctaWork:"See the Work",
     f1v:"2–3 days", f1k:"Typical Delivery", f2v:"Metro", f2k:"Vancouver Service",
     f3v:"$275 CAD", f3k:"Starting Price", f4v:"10+", f4k:"Years Shooting",
@@ -1448,7 +1439,8 @@ const I18N = {
     cred3k:"资质", cred3v:"加拿大交通部 Advanced 执照", cred4k:"高光履历", cred4v:"Diamond Rally 团队",
     cred5k:"器材", cred5v:"索尼 A7R III · Z-CAM E2-F6", cred6k:"常驻", cred6v:"温哥华 BC",
     contactTitle:"准备开拍？<br><em>告诉我你的需求。</em>",
-    heroSub:"大温哥华地区专业汽车摄影，为<strong>卖车车主、爱好者、收藏家与车行</strong>提供拍摄。套餐 <strong>$275 CAD 起</strong>，多数项目在 <strong>2–3 个工作日</strong>交付。",
+    heroSub:"大温哥华地区专业汽车摄影，为<strong>卖车车主、爱好者、收藏家与车行</strong>提供拍摄。",
+    heroIncl:"入门拍摄 <strong>$275 CAD</strong>——15 张校色成片 · 单地点 60 分钟内 · 外观、内饰与细节全覆盖 · <strong>2–3 个工作日</strong>交付，可直接用于你的车辆挂牌。",
     ctaWork:"看作品",
     f1v:"2–3 天", f1k:"常规交付", f2v:"大温", f2k:"上门拍摄",
     f3v:"$275 CAD", f3k:"起步价", f4v:"10+", f4k:"拍摄年限",
