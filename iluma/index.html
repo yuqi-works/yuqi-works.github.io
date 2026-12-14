@@ -2,8 +2,8 @@
 <style>
 :root{color-scheme:dark;background:#141715;color:#edf0eb;font:16px/1.55 'Segoe UI','Microsoft YaHei',sans-serif}*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:24px clamp(16px,4vw,52px)}header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #444b43;padding-bottom:16px}.muted,dt{color:#bac6bb}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(28px,4vw,42px)}h2{font-size:20px}main{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0}section,aside{padding:22px;border:1px solid #444b43;background:#1e241f;border-radius:14px}.badge{padding:5px 12px;border:1px solid #647764;border-radius:30px;color:#d6f5c3}.actions{justify-content:flex-start}button,a{font:inherit}button{background:#2b362e;color:inherit;border:1px solid #667668;border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}button.primary{color:#162015;background:#caeab7;border-color:#caeab7;font-weight:650}button:disabled{opacity:.6;cursor:default}:focus-visible{outline:3px solid #ddffb8;outline-offset:3px}dl{margin:0 0 20px}dl div{padding:12px 0;border-bottom:1px solid #444b43;display:grid;grid-template-columns:1fr 1fr;gap:8px}dd{margin:0;overflow-wrap:anywhere}a{color:#d6f5c3}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font:14px/1.6 Consolas,monospace}footer{margin-top:16px}@media(max-width:700px){main{grid-template-columns:1fr}section,aside{padding:16px}}</style>
 <header><strong>设备诊断台</strong><span class="muted">首测目标 · ILUMA i PRIME</span></header>
-<main><section aria-labelledby="title"><div class="row"><h1 id="title">设备概览</h1><span id="mode" class="badge">未连接</span></div><p id="state" role="status" class="muted">打开盒盖唤醒设备，再点击连接蓝牙。</p><div class="actions"><button id="connect" class="primary">连接蓝牙</button><button id="demo">演示模式</button><button id="refresh" disabled>重新读取</button><button id="disconnect" disabled>断开</button></div><dl><div><dt>设备报告型号</dt><dd id="model">—</dd></div><div><dt>充电盒电量（待真机验证）</dt><dd id="chargerBattery">—</dd></div><div><dt>烟杆电量（待真机验证）</dt><dd id="holderBattery">—</dd></div><div><dt>标准蓝牙电量</dt><dd id="battery">—</dd></div><div><dt>标准固件版本</dt><dd id="firmware">—</dd></div></dl><p class="muted">标准蓝牙字段不一定由该机型公开，也不能据此判断读数来自盒还是杆。</p></section>
-<aside><h2>首轮真机测试</h2><ol><li>用上次成功连接的手机和浏览器打开此页，开启蓝牙。</li><li>关掉可能已连接设备的手机 App，打开盒盖。</li><li>连接后，可重新读取一次，再点「查看并复制 JSON」发回诊断记录。</li></ol><h2>固件更新</h2><p class="muted">当前仅尝试读取版本，不发送设置或刷写命令。盒／杆独立版本尚未接入。</p><a href="https://sa.iqos.com/en/faq/iqos-web-app.html" target="_blank" rel="noopener noreferrer">官方更新说明（南非站）↗</a></aside></main>
+<main><section aria-labelledby="title"><div class="row"><h1 id="title">设备概览</h1><span id="mode" class="badge">未连接</span></div><p id="state" role="status" class="muted">打开盒盖唤醒设备，再点击连接蓝牙。</p><div class="actions"><button id="connect" class="primary">连接蓝牙</button><button id="demo">演示模式</button><button id="refresh" disabled>重新读取</button><button id="disconnect" disabled>断开</button></div><dl><div><dt>设备报告型号</dt><dd id="model">—</dd></div><div><dt>充电盒电量（待真机验证）</dt><dd id="chargerBattery">—</dd></div><div><dt>烟杆电量（待真机验证）</dt><dd id="holderBattery">—</dd></div><div><dt>标准蓝牙电量</dt><dd id="battery">—</dd></div><div><dt>标准固件版本</dt><dd id="firmware">—</dd></div><dt>厂商固件版本 C0</dt><dd id="fwC0">—</dd><dt>厂商固件版本 C9</dt><dd id="fwC9">—</dd></dl><p class="muted">标准蓝牙字段不一定由该机型公开，也不能据此判断读数来自盒还是杆。</p></section>
+<aside><h2>首轮真机测试</h2><ol><li>用 Windows Chrome 或 Edge 打开此页，开启电脑蓝牙。</li><li>关掉可能已连接设备的手机 App，打开盒盖。</li><li>连接后，可重新读取一次，再点「查看并复制 JSON」发回诊断记录。</li></ol><h2>固件更新</h2><p class="muted">当前仅尝试读取版本，不发送设置或刷写命令。盒／杆独立版本尚未接入。</p><a href="https://sa.iqos.com/en/faq/iqos-web-app.html" target="_blank" rel="noopener noreferrer">官方更新说明（南非站）↗</a></aside></main>
 <section><h2>本次诊断记录</h2><div class="actions"><button id="preview" class="primary">查看并复制 JSON</button><button id="download">下载 JSON 文件</button></div><p class="muted">手机下载不方便时，点「查看并复制 JSON」，再用手机的「复制」发回。</p><textarea id="report" aria-label="诊断 JSON" readonly hidden rows="9" style="width:100%;font:inherit"></textarea><pre id="log">暂无记录</pre></section><footer class="muted">非官方测试页 · 无需登录 · 不上传读数或记录 · 不读取序列号</footer>
 <script id="core">
 const fields={model:['device_information','model_number_string'],battery:['battery_service','battery_level'],firmware:['device_information','firmware_revision_string']};
@@ -26,6 +26,27 @@ async function readVendorBattery(server, details) {
     details.vendorBattery={stage,status:e?.name==='NotFoundError'?'not_found':e?.name==='SecurityError'||e?.name==='NotAllowedError'?'access_denied':'read_failed'};
   }
   return readings;
+}
+async function readVendorFirmware(gatt,details){
+ const out={fwC0:null,fwC9:null};
+ for(const [key,op,reply] of [['fwC0',192,192],['fwC9',201,8]]){
+  let stage='service', ch, listener, timer, subscribed=false;
+  try{
+   const service=await gatt.getPrimaryService(vendorService);
+   stage='characteristic'; ch=await service.getCharacteristic('e16c6e20-b041-11e4-a4c3-0002a5d5c51b');
+   stage='subscribe';
+   let resolvePacket;
+   const packet=new Promise(resolve=>{resolvePacket=resolve});
+   listener=e=>{const d=e.target.value;if(!d||d.byteLength<10||d.getUint8(0)!==0||d.getUint8(1)!==reply||d.getUint8(2)!==136||d.getUint8(3)!==0)return;resolvePacket('v'+[6,7,8,9].map(i=>d.getUint8(i)).join('.'));};
+   ch.addEventListener('characteristicvaluechanged',listener);
+   await ch.startNotifications();subscribed=true;
+   stage='query';await ch.writeValueWithResponse(Uint8Array.of(0,op,0,0,0,0,0));
+   stage='response';out[key]=await Promise.race([packet,new Promise(resolve=>{timer=setTimeout(()=>resolve(null),2500);})]);
+   details[key]={stage,status:out[key]===null?'timeout':'ok'};
+  }catch(e){details[key]={stage,status:'read_failed',error:e.name};}
+  finally{clearTimeout(timer);if(listener)ch.removeEventListener('characteristicvaluechanged',listener);if(subscribed)try{await ch.stopNotifications();}catch{}}
+ }
+ return out;
 }
 async function readStandard(server, diagnostics={}) {
   const result={};
@@ -75,13 +96,13 @@ function exportReport(mode,values,events,diagnostics={}) {
 </script><script>
 const get=id=>document.getElementById(id);let mode='idle',device=null,values={},diagnostics={},events=[],busy=false;
 function note(text){get('state').textContent=text;events.push(new Date().toISOString()+' '+text);get('log').textContent=events.join('\n');get('report').hidden=true;}
-function draw(){get('mode').textContent={idle:'未连接',demo:'演示 · 非真机',ble:'蓝牙诊断'}[mode];for(const k of Object.keys(fields))get(k).textContent=values[k]==null?missingLabel(diagnostics[k]):String(values[k])+(k==='battery'?'%':'');for(const key of ['chargerBattery','holderBattery'])get(key).textContent=values[key]!=null?values[key]+'%':diagnostics.vendorBattery?'未读到':'—';get('connect').disabled=busy||mode==='ble';get('demo').disabled=busy||mode==='ble';get('disconnect').disabled=busy||mode==='idle';get('refresh').disabled=busy||mode!=='ble';}
+function draw(){get('mode').textContent={idle:'未连接',demo:'演示 · 非真机',ble:'蓝牙诊断'}[mode];for(const k of Object.keys(fields))get(k).textContent=values[k]==null?missingLabel(diagnostics[k]):String(values[k])+(k==='battery'?'%':'');for(const key of ['chargerBattery','holderBattery'])get(key).textContent=values[key]!=null?values[key]+'%':diagnostics.vendorBattery?'未读到':'—';for(const key of ['fwC0','fwC9'])get(key).textContent=values[key]??'—';get('connect').disabled=busy||mode==='ble';get('demo').disabled=busy||mode==='ble';get('disconnect').disabled=busy||mode==='idle';get('refresh').disabled=busy||mode!=='ble';}
 function drop(){if(mode==='idle')return;device=null;mode='idle';busy=false;draw();note('已断开。记录保留上次读取结果。');}
-async function refresh(){const active=device;busy=true;draw();const details={};const reading=await readStandard(active.gatt,details);if(device!==active)return;const parts=await readVendorBattery(active.gatt,details);if(device!==active)return;values={...reading,...parts};diagnostics=details;busy=false;draw();note(Object.values(values).some(v=>v!=null)?'蓝牙已连接，诊断读取结束。':'蓝牙已连接，但没有读到诊断字段；不代表设备故障。');}
+async function refresh(){const active=device;busy=true;draw();const details={};const reading=await readStandard(active.gatt,details);if(device!==active)return;const parts=await readVendorBattery(active.gatt,details);if(device!==active)return;const fw=await readVendorFirmware(active.gatt,details);if(device!==active)return;values={...reading,...parts,...fw};diagnostics=details;busy=false;draw();note(Object.values(values).some(v=>v!=null)?'蓝牙已连接，诊断读取结束。':'蓝牙已连接，但没有读到诊断字段；不代表设备故障。');}
 get('connect').onclick=async()=>{mode='idle';values={};diagnostics={};events=[];if(!window.isSecureContext||!navigator.bluetooth){draw();note('当前环境未提供网页蓝牙。请用桌面 Chrome / Edge，在 localhost 或 HTTPS 打开。');return;}busy=true;draw();note('请选择测试员自己的设备。');try{device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['device_information','battery_service',vendorService]});await device.gatt.connect();mode='ble';device.addEventListener('gattserverdisconnected',drop,{once:true});await refresh();}catch(e){if(device?.gatt?.connected)device.gatt.disconnect();device=null;mode='idle';busy=false;draw();note('蓝牙连接未完成：'+({NotFoundError:'未选择设备，或没有找到设备。',NotAllowedError:'浏览器未授予权限。',NetworkError:'设备无法建立连接。'}[e.name]||'请确认蓝牙已开启，设备已唤醒。'));}};
 get('demo').onclick=()=>{events=[];diagnostics={};mode='demo';values={model:'ILUMA i PRIME（示例）',battery:72,firmware:'DEMO'};draw();note('当前全部数值为演示，未连接设备。');};
 get('refresh').onclick=refresh;get('disconnect').onclick=()=>{if(mode==='demo'){values={};events=[];drop();return;}device?.gatt.disconnect();drop();};
-function reportText(){const kind=mode==='idle'&&events.some(s=>s.includes('蓝牙已连接'))?'ble':mode;const report=exportReport(kind,values,events,diagnostics);if(diagnostics.vendorBattery){report.vendorBattery={charger:values.chargerBattery??null,holder:values.holderBattery??null,diagnostic:diagnostics.vendorBattery};}return JSON.stringify(report,null,2);}
+function reportText(){const kind=mode==='idle'&&events.some(s=>s.includes('蓝牙已连接'))?'ble':mode;const report=exportReport(kind,values,events,diagnostics);if(diagnostics.vendorBattery){report.vendorBattery={charger:values.chargerBattery??null,holder:values.holderBattery??null,diagnostic:diagnostics.vendorBattery};}if(mode==='ble')report.vendorFirmware={c0:values.fwC0??null,c9:values.fwC9??null,diagnostics:{c0:diagnostics.fwC0??null,c9:diagnostics.fwC9??null}};return JSON.stringify(report,null,2);}
 get('preview').onclick=()=>{const report=get('report');report.value=reportText();report.hidden=false;report.focus();report.select();};
 get('download').onclick=()=>{const url=URL.createObjectURL(new Blob([reportText()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='iluma-diagnostics.json';a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);};draw();
 </script></html>
